@@ -1,0 +1,56 @@
+project:
+  seed: 42
+  sample_frac: 0.2  # set <1.0 for faster runs
+  max_rows: 50000   # set int to limit rows for quick tests
+  allow_missing_handling: true
+  missing_strategy:
+    review_body: "fill_empty"  # options: error, drop, fill_empty
+    star_rating: "fill_empty"  # options: error, drop, fill_empty
+    verified_purchase: "fill_empty"  # options: error, drop, fill_empty, fill_unknown
+    review_date: "fill_empty"  # options: error, drop, fill_empty
+
+paths:
+  reviews_csv: "amazon_reviews_us_Apparel_v1_00.csv/amazon_reviews_us_Apparel_v1_00.csv"
+  images_root: "Ecommerce_Images/Ecommerce_Images"
+  videos_root: "Videos_datasets"
+  outputs_dir: "outputs"
+  processed_dir: "outputs/processed"
+  figures_dir: "outputs/figures"
+  models_dir: "outputs/models"
+  reports_dir: "outputs/reports"
+
+features:
+  helpful_threshold: 1
+  text_max_features: 5000
+  tfidf_ngram_range: [1, 2]
+  svd_components: 200
+
+models:
+  sklearn:
+    test_size: 0.2
+    val_size: 0.1
+    random_state: 42
+  keras:
+    epochs: 3
+    batch_size: 64
+    lstm_units: 64
+    dense_units: 128
+    dropout: 0.3
+    l2: 1.0e-4
+  vision:
+    epochs: 2
+    batch_size: 32
+    lr: 1.0e-3
+  video:
+    frames_per_video: 8
+    max_videos: 400
+  rag:
+    top_k: 5
+    openai_embed_model: "text-embedding-3-small"
+    openai_gen_model: "gpt-4o-mini"
+    temperature: 0.2
+  yolo:
+    epochs: 3
+    imgsz: 416
+    batch: 4
+    model: "yolov8n.pt"
