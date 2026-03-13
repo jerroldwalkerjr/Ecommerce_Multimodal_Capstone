@@ -13,6 +13,13 @@ This project combines text, image, and video pipelines on e-commerce data to:
 - Product images: `Ecommerce_Images/`
 - Videos: `Videos_datasets/` (includes `train.csv`, `test.csv`, and `train/` clips)
 
+Due to GitHub file size limits, the dataset is not included in this repository.
+
+Download it here: 
+https://drive.google.com/drive/folders/1sAS_U76CyREDaT4QdCb-1T5J_sHZ1InU?usp=sharing
+
+Unzip the folder & place the dataset anywhere within the root project folder!
+
 ## Pipeline (notebooks)
 1. `notebooks/01_preprocessing_eda.ipynb` - data audit, preprocessing, EDA, feature engineering
 2. `notebooks/02_ml_models.ipynb` - traditional ML for rating + sentiment
